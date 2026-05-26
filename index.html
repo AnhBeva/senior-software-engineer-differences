@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Software Engineer khác gì các level thấp hơn?</title>
+    <meta name="description" content="Phân tích sự khác biệt cốt lõi, ma trận năng lực và con đường phát triển từ Junior, Mid lên Senior Software Engineer.">
+    <style>
+        :root {
+            --ink: #1d1d1f;
+            --muted: #6e6e73;
+            --quiet: #86868b;
+            --accent: #0071e3;
+            --accent-soft: #eaf4ff;
+            --canvas: #f5f5f7;
+            --surface: rgba(255, 255, 255, 0.78);
+            --surface-strong: #ffffff;
+            --line: rgba(0, 0, 0, 0.09);
+            --line-soft: rgba(0, 0, 0, 0.055);
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.08);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.055);
+            --radius: 22px;
+            --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background:
+                radial-gradient(circle at top left, rgba(0, 113, 227, 0.10), transparent 34rem),
+                linear-gradient(180deg, #ffffff 0%, var(--canvas) 58%, #ffffff 100%);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Apple Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 54px;
+            background-color: rgba(255, 255, 255, 0.72);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--line-soft);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 clamp(18px, 4vw, 48px);
+        }
+
+        .header-title {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .header-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            margin-left: 22px;
+            transition: color 0.2s ease;
+        }
+
+        .header-links a:hover {
+            color: var(--ink);
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 92px clamp(18px, 4vw, 42px) 70px;
+            display: grid;
+            grid-template-columns: 268px minmax(0, 1fr);
+            gap: clamp(34px, 5vw, 64px);
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding-top: 76px;
+            }
+            
+            aside {
+                display: none;
+            }
+        }
+
+        /* Sticky Sidebar TOC */
+        aside {
+            position: sticky;
+            top: 88px;
+            height: calc(100vh - 120px);
+            overflow-y: auto;
+            padding: 4px 14px 0 0;
+            border-right: 1px solid var(--line-soft);
+        }
+
+        .toc-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--quiet);
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-left: 12px;
+        }
+
+        .toc {
+            list-style: none;
+        }
+
+        .toc li {
+            margin-bottom: 4px;
+        }
+
+        .toc a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            display: block;
+            padding: 9px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .toc a:hover {
+            color: var(--ink);
+            background-color: rgba(255, 255, 255, 0.76);
+        }
+
+        .toc li.active a {
+            color: var(--accent);
+            font-weight: 700;
+            background-color: var(--accent-soft);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .hero {
+            position: relative;
+            margin-bottom: 54px;
+            padding: clamp(34px, 5vw, 58px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 30px;
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.68)),
+                radial-gradient(circle at 92% 10%, rgba(0, 113, 227, 0.16), transparent 20rem);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto -18% -42% 34%;
+            height: 260px;
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.12), transparent 68%);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        h1 {
+            position: relative;
+            z-index: 1;
+            max-width: 780px;
+            font-size: clamp(42px, 7vw, 76px);
+            font-weight: 800;
+            letter-spacing: -0.055em;
+            line-height: 0.98;
+            margin-bottom: 22px;
+            color: var(--ink);
+            overflow-wrap: break-word;
+        }
+
+        .mobile-title-break {
+            display: none;
+        }
+
+        .subtitle {
+            position: relative;
+            z-index: 1;
+            max-width: 720px;
+            font-size: clamp(18px, 2.2vw, 23px);
+            color: var(--muted);
+            font-weight: 450;
+            line-height: 1.42;
+            margin-bottom: 28px;
+            letter-spacing: -0.025em;
+        }
+
+        .hero-insights {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .insight-card {
+            min-height: 142px;
+            padding: 18px;
+            border: 1px solid var(--line-soft);
+            border-radius: 18px;
+            background-color: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+        }
+
+        .insight-kicker {
+            display: block;
+            color: var(--quiet);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .insight-card strong {
+            display: block;
+            color: var(--ink);
+            font-size: 17px;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .insight-card span:last-child {
+            display: block;
+            color: var(--muted);
+            font-size: 13.5px;
+            line-height: 1.45;
+        }
+
+        .metadata-box {
+            position: relative;
+            z-index: 1;
+            font-size: 13.5px;
+            color: var(--muted);
+            background-color: rgba(245, 245, 247, 0.72);
+            padding: 16px 18px;
+            border-radius: 16px;
+            border: 1px solid var(--line-soft);
+        }
+
+        .metadata-box ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 8px;
+        }
+
+        .metadata-box li {
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .metadata-box a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .metadata-box a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            margin-bottom: 62px;
+            scroll-margin-top: 86px;
+        }
+
+        h2 {
+            font-size: clamp(27px, 3.2vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.042em;
+            line-height: 1.08;
+            margin-top: 44px;
+            margin-bottom: 22px;
+            color: var(--ink);
+        }
+
+        h3 {
+            font-size: clamp(18px, 2vw, 22px);
+            font-weight: 760;
+            letter-spacing: -0.025em;
+            margin-top: 34px;
+            margin-bottom: 14px;
+            color: var(--ink);
+        }
+
+        p {
+            font-size: 16px;
+            color: var(--ink);
+            margin-bottom: 16px;
+            line-height: 1.72;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Callout Box Style */
+        .callout {
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(250, 250, 252, 0.9)),
+                var(--surface-strong);
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius);
+            padding: clamp(22px, 3vw, 32px);
+            margin: 28px 0;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .callout p {
+            font-size: clamp(16px, 1.8vw, 19px);
+            color: #2b2b2f;
+            margin-bottom: 10px;
+            line-height: 1.62;
+            letter-spacing: -0.018em;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Tables & Wrappers */
+        .table-wrapper {
+            overflow-x: auto;
+            max-width: 100%;
+            margin: 22px 0 26px;
+            border: 1px solid var(--line-soft);
+            border-radius: 18px;
+            background-color: rgba(255, 255, 255, 0.84);
+            box-shadow: var(--shadow-soft);
+        }
+
+        table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgba(245, 245, 247, 0.92);
+            color: var(--ink);
+            font-weight: 720;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--line);
+            font-size: 13px;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--line-soft);
+            color: var(--ink);
+            vertical-align: top;
+            line-height: 1.58;
+        }
+
+        /* Highlight the first column (Dimension/Criteria) for readability */
+        td:first-child {
+            font-weight: 700;
+            color: var(--ink);
+            background-color: rgba(245, 245, 247, 0.58);
+            width: 138px;
+            min-width: 100px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(250, 250, 252, 0.82);
+        }
+
+        tr:hover {
+            background-color: rgba(234, 244, 255, 0.56);
+        }
+
+        section[id="8-checklist-t-nh-gi"] table {
+            min-width: 0;
+            table-layout: fixed;
+        }
+
+        section[id="8-checklist-t-nh-gi"] th:first-child,
+        section[id="8-checklist-t-nh-gi"] td:first-child {
+            width: 62%;
+            min-width: 0;
+        }
+
+        section[id="8-checklist-t-nh-gi"] th:last-child,
+        section[id="8-checklist-t-nh-gi"] td:last-child {
+            width: 38%;
+        }
+
+        section[id="8-checklist-t-nh-gi"] td:first-child {
+            font-size: 15.5px;
+            line-height: 1.5;
+        }
+
+        /* Bullet & Checkbox items */
+        ul {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            font-size: 15.5px;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+
+        .checkbox-icon {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 6px;
+        }
+
+        /* Takeaway highlight sentence */
+        .highlight-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background-color: var(--accent-soft);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin: 20px 0;
+            color: #0b4f95;
+            font-weight: 650;
+            font-size: 15px;
+            line-height: 1.5;
+            border: 1px solid rgba(0, 113, 227, 0.16);
+        }
+
+        .highlight-line::before {
+            content: "→";
+            flex: 0 0 auto;
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--line-soft);
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--quiet);
+            font-size: 12px;
+            margin-top: 100px;
+            background-color: rgba(245, 245, 247, 0.78);
+            line-height: 1.8;
+        }
+
+        /* Scroll To Top button */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background-color: rgba(255, 255, 255, 0.86);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top-btn:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 760px) {
+            header {
+                height: 50px;
+            }
+
+            .header-links {
+                display: none;
+            }
+
+            .container {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .hero {
+                border-radius: 24px;
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: clamp(34px, 10.5vw, 42px);
+                letter-spacing: -0.047em;
+            }
+
+            .mobile-title-break {
+                display: inline;
+            }
+
+            .hero-insights {
+                grid-template-columns: 1fr;
+            }
+
+            .insight-card {
+                min-height: auto;
+            }
+
+            table {
+                min-width: 740px;
+            }
+
+            .table-wrapper {
+                border-radius: 14px;
+            }
+
+            section[id="8-checklist-t-nh-gi"] table {
+                min-width: 620px;
+            }
+
+            .scroll-top-btn {
+                right: 18px;
+                bottom: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title">Senior SWE Playbook</div>
+        <div class="header-links">
+            <a href="#1-kt-lun-ngn-gn">Kết luận</a>
+            <a href="#2-ma-trn-tng-quan">Ma trận</a>
+            <a href="#4-khc-bit-theo-tng-mt">15 Khía cạnh</a>
+            <a href="#10-mt-cu-cht">Lời kết</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <div class="toc-title">Mục lục</div>
+            <ul class="toc">
+                <li id="toc-1-kt-lun-ngn-gn"><a href="#1-kt-lun-ngn-gn">1. Kết luận ngắn gọn</a></li>
+                <li id="toc-2-ma-trn-tng-quan"><a href="#2-ma-trn-tng-quan">2. Ma trận tổng quan</a></li>
+                <li id="toc-3-bn-cht-ca-senior"><a href="#3-bn-cht-ca-senior">3. Bản chất của Senior</a></li>
+                <li id="toc-4-khc-bit-theo-tng-mt"><a href="#4-khc-bit-theo-tng-mt">4. Khác biệt theo từng mặt</a></li>
+                <li id="toc-5-ranh-gii-senior-vi-staffprincipal"><a href="#5-ranh-gii-senior-vi-staffprincipal">5. Ranh giới Senior với Staff/Principal</a></li>
+                <li id="toc-6-du-hiu-mt-ngi-ang-tht-s-operate-senior-level"><a href="#6-du-hiu-mt-ngi-ang-tht-s-operate-senior-level">6. Dấu hiệu một người đang thật sự operate ở Senior level</a></li>
+                <li id="toc-7-anti-pattern-ca-senior-gi-hoc-senior-kt-level"><a href="#7-anti-pattern-ca-senior-gi-hoc-senior-kt-level">7. Anti-pattern của Senior giả hoặc Senior kẹt level</a></li>
+                <li id="toc-8-checklist-t-nh-gi"><a href="#8-checklist-t-nh-gi">8. Checklist tự đánh giá</a></li>
+                <li id="toc-9-cng-thc-chuyn-t-mid-level-ln-senior"><a href="#9-cng-thc-chuyn-t-mid-level-ln-senior">9. Công thức chuyển từ Mid-level lên Senior</a></li>
+                <li id="toc-10-mt-cu-cht"><a href="#10-mt-cu-cht">10. Một câu chốt</a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <div class="hero">
+                <p class="eyebrow">Engineering Career Guide</p>
+                <h1>Senior Software <span class="mobile-title-break"><br></span>Engineer<br>Khác gì các level thấp hơn?</h1>
+                <div class="subtitle">Một bản đồ năng lực để nhìn rõ sự chuyển hóa từ người hoàn thành task sang người sở hữu outcome, giảm rủi ro hệ thống và nâng chuẩn cả team.</div>
+                <div class="hero-insights" aria-label="Ba ý chính của tài liệu">
+                    <div class="insight-card">
+                        <span class="insight-kicker">Khác biệt cốt lõi</span>
+                        <strong>Senior không chỉ code tốt hơn.</strong>
+                        <span>Senior biến vấn đề mơ hồ thành kế hoạch rõ, trade-off hợp lý và kết quả đáng tin.</span>
+                    </div>
+                    <div class="insight-card">
+                        <span class="insight-kicker">Thước đo</span>
+                        <strong>Impact bền vững hơn output.</strong>
+                        <span>Code, tài liệu, vận hành và mentoring đều phải làm hệ thống lẫn team tốt lên.</span>
+                    </div>
+                    <div class="insight-card">
+                        <span class="insight-kicker">Tín hiệu thật</span>
+                        <strong>Ít bất ngờ, nhiều leverage.</strong>
+                        <span>Rủi ro được nói sớm, quyết định có lý do, tri thức được nhân rộng.</span>
+                    </div>
+                </div>
+                <div class="metadata-box">
+                    <strong>Nguồn tham chiếu gốc:</strong>
+                    <ul>
+                        <li>• <a href="https://viblo.asia/p/the-senior-software-engineer-playbook-from-good-coder-to-high-impact-engineer-part-1-1QLxnpRd4Aw" target="_blank">The Senior Software Engineer Playbook - Part 1</a></li>
+                        <li>• <a href="https://viblo.asia/p/the-senior-software-engineer-playbook-from-good-coder-to-high-impact-engineer-part-2-1j4lQPZWJwl" target="_blank">The Senior Software Engineer Playbook - Part 2</a></li>
+                        <li>• <em>Ghi chú: Tài liệu này được biên soạn dưới dạng tổng hợp, phân tích sâu bằng tiếng Việt.</em></li>
+                    </ul>
+                </div>
+            </div>
+
+<section id="1-kt-lun-ngn-gn">
+<h2>1. Kết luận ngắn gọn</h2>
+<div class="callout">
+    <p>Senior Software Engineer không đơn giản là người code giỏi hơn. Điểm khác biệt cốt lõi nằm ở <strong>phạm vi sở hữu, mức tự chủ, khả năng xử lý mơ hồ, độ tin cậy, năng lực nhân rộng tác động cho đội nhóm và khả năng biến vấn đề kỹ thuật thành kết quả kinh doanh</strong>.</p>
+    <p>Nếu Junior hỏi: "Em làm task này thế nào?", Mid-level hỏi: "Em implement task này tốt nhất ra sao?", thì Senior hỏi: "Task này có đúng vấn đề cần giải không, rủi ro là gì, ai bị ảnh hưởng, hệ thống sẽ ra sao sau 6-12 tháng, và làm thế nào để cả team tốt lên sau việc này?"</p>
+</div>
+</section>
+<section id="2-ma-trn-tng-quan">
+<h2>2. Ma trận tổng quan</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Chiều so sánh</th>
+<th>Junior Engineer</th>
+<th>Mid-level Engineer</th>
+<th>Senior Software Engineer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đơn vị công việc</td>
+<td>Task nhỏ, rõ yêu cầu</td>
+<td>Feature hoặc component</td>
+<td>Problem, outcome, service/system</td>
+</tr>
+<tr>
+<td>Trọng tâm</td>
+<td>Học cách làm đúng</td>
+<td>Làm độc lập và ổn định</td>
+<td>Sở hữu kết quả và nâng chuẩn team</td>
+</tr>
+<tr>
+<td>Câu hỏi chính</td>
+<td>"Làm sao để code chạy?"</td>
+<td>"Làm sao để ship feature tốt?"</td>
+<td>"Có nên xây cái này không, trade-off là gì?"</td>
+</tr>
+<tr>
+<td>Phạm vi ảnh hưởng</td>
+<td>Bản thân</td>
+<td>Bản thân + feature</td>
+<td>Team, hệ thống, stakeholder</td>
+</tr>
+<tr>
+<td>Mức mơ hồ chịu được</td>
+<td>Thấp</td>
+<td>Trung bình</td>
+<td>Cao</td>
+</tr>
+<tr>
+<td>Tự chủ</td>
+<td>Cần hướng dẫn thường xuyên</td>
+<td>Tự xử lý việc đã rõ</td>
+<td>Tự biến mục tiêu mơ hồ thành kế hoạch</td>
+</tr>
+<tr>
+<td>Thước đo chính</td>
+<td>Hoàn thành task, học nhanh</td>
+<td>Ship feature đúng chất lượng</td>
+<td>Kết quả bền vững, ít bất ngờ, team mạnh hơn</td>
+</tr>
+<tr>
+<td>Artifact tạo ra</td>
+<td>Code, test cơ bản</td>
+<td>Code, test, PR rõ ràng</td>
+<td>Design doc, ADR, runbook, roadmap kỹ thuật, postmortem</td>
+</tr>
+<tr>
+<td>Code review</td>
+<td>Nhận feedback</td>
+<td>Cho feedback về correctness</td>
+<td>Dạy, nâng chuẩn, phát hiện sai hướng</td>
+</tr>
+<tr>
+<td>Giao tiếp</td>
+<td>Báo khi được hỏi</td>
+<td>Báo tiến độ/task blocker</td>
+<td>Chủ động cảnh báo rủi ro, đề xuất phương án</td>
+</tr>
+<tr>
+<td>Quan hệ với PM/Design/EM</td>
+<td>Nhận yêu cầu</td>
+<td>Làm rõ yêu cầu</td>
+<td>Dịch thực tế kỹ thuật thành lựa chọn sản phẩm/kinh doanh</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Sửa lỗi được giao</td>
+<td>Debug được vấn đề quen thuộc</td>
+<td>Sở hữu health, SLO, incident, runbook, postmortem</td>
+</tr>
+<tr>
+<td>Technical debt</td>
+<td>Thấy code xấu</td>
+<td>Refactor trong phạm vi task</td>
+<td>Định lượng chi phí nợ kỹ thuật và thuyết phục ưu tiên</td>
+</tr>
+<tr>
+<td>Mentorship</td>
+<td>Được mentor</td>
+<td>Giúp junior theo tình huống</td>
+<td>Nhân rộng tri thức, tăng bus factor, nâng sàn chất lượng</td>
+</tr>
+<tr>
+<td>AI/tooling</td>
+<td>Dùng để gợi ý code</td>
+<td>Dùng để scaffold/test/refactor</td>
+<td>Dùng để khám phá kiến trúc, rủi ro, tài liệu, nhưng tự chịu trách nhiệm phán đoán</td>
+</tr>
+<tr>
+<td>Tầm nhìn thời gian</td>
+<td>Hôm nay/tuần này</td>
+<td>Sprint/feature</td>
+<td>Quý/năm, vòng đời hệ thống</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="3-bn-cht-ca-senior">
+<h2>3. Bản chất của Senior</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Bản chất</th>
+<th>Không phải</th>
+<th>Là</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>Làm nhiều task hơn</td>
+<td>Sở hữu vấn đề lớn hơn và ít rõ ràng hơn</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Lúc nào cũng hero cứu cháy</td>
+<td>Dự đoán được, ít làm người khác bất ngờ</td>
+</tr>
+<tr>
+<td>Ownership</td>
+<td>"Component này của tôi"</td>
+<td>Hệ thống tốt lên cả khi không ai nhắc</td>
+</tr>
+<tr>
+<td>Craft</td>
+<td>Code phức tạp hơn</td>
+<td>Code dễ hiểu, test được, vận hành được, già đi chậm</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>Vẽ nhiều diagram</td>
+<td>Ra quyết định trade-off đúng ngữ cảnh</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Nói nhiều hơn</td>
+<td>Nói đúng lúc, đúng người, đúng mức chi tiết</td>
+</tr>
+<tr>
+<td>Leadership</td>
+<td>Có title lead</td>
+<td>Khiến người khác làm việc tốt hơn dù không có quyền lực chính thức</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>Output cá nhân</td>
+<td>Throughput và chất lượng của cả team</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="4-khc-bit-theo-tng-mt">
+<h2>4. Khác biệt theo từng mặt</h2>
+<h3>4.1 Mindset</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cách nhìn công việc</td>
+<td>"Tôi cần làm đúng yêu cầu"</td>
+<td>"Tôi cần ship feature tốt"</td>
+<td>"Tôi cần tạo outcome đúng và bền"</td>
+</tr>
+<tr>
+<td>Quan hệ với ticket</td>
+<td>Là đơn vị công việc</td>
+<td>Là việc cần hoàn thành</td>
+<td>Là biểu hiện của một vấn đề lớn hơn</td>
+</tr>
+<tr>
+<td>Khi thấy yêu cầu sai</td>
+<td>Có thể chưa nhận ra</td>
+<td>Hỏi lại trong phạm vi implementation</td>
+<td>Chủ động challenge bằng dữ liệu và trade-off</td>
+</tr>
+<tr>
+<td>Khi bị block</td>
+<td>Chờ hỗ trợ hoặc báo trực tiếp</td>
+<td>Báo blocker</td>
+<td>Báo blocker kèm phương án, ETA, người liên quan</td>
+</tr>
+<tr>
+<td>Khi test pass</td>
+<td>Yên tâm</td>
+<td>Kiểm tra thêm edge case</td>
+<td>Nói rõ đã test gì, chưa test gì, rủi ro còn lại</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Điểm chuyển hóa: từ <strong>task executor</strong> sang <strong>problem owner</strong>.</div>
+<h3>4.2 Phạm vi và tự chủ</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhận đầu vào</td>
+<td>Task rõ</td>
+<td>Feature tương đối rõ</td>
+<td>Mục tiêu mơ hồ</td>
+</tr>
+<tr>
+<td>Tự chia việc</td>
+<td>Cần người chia nhỏ</td>
+<td>Chia được feature</td>
+<td>Chia được project, dependency, phase, rollout</td>
+</tr>
+<tr>
+<td>Ước lượng</td>
+<td>Dựa vào kinh nghiệm ít</td>
+<td>Ước lượng task/feature</td>
+<td>Ước lượng theo assumption, range, risk</td>
+</tr>
+<tr>
+<td>Ra quyết định</td>
+<td>Cần xác nhận nhiều</td>
+<td>Ra quyết định local</td>
+<td>Ra quyết định có tính hệ thống</td>
+</tr>
+<tr>
+<td>Thành công là</td>
+<td>Task xong</td>
+<td>Feature xong</td>
+<td>Problem được giải, rủi ro được quản, stakeholder không bất ngờ</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior không nhất thiết biết mọi thứ, nhưng biết <strong>cách đi từ mơ hồ đến rõ ràng</strong>.</div>
+<h3>4.3 Technical excellence</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctness</td>
+<td>Happy path</td>
+<td>Edge case phổ biến</td>
+<td>Boundary, concurrency, failure mode, dữ liệu bẩn</td>
+</tr>
+<tr>
+<td>Code quality</td>
+<td>Dễ chạy</td>
+<td>Dễ đọc và maintain</td>
+<td>Dễ hiểu cho người kế tiếp, có trade-off rõ</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Làm theo hướng dẫn</td>
+<td>Viết test cho feature</td>
+<td>Thiết kế để test được từ đầu</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Tối ưu khi thấy chậm</td>
+<td>Biết đo cơ bản</td>
+<td>Đo trước, hiểu bottleneck, tối ưu đúng tầng</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Làm theo checklist</td>
+<td>Nhận ra rủi ro thường gặp</td>
+<td>Coi security là constraint thiết kế</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Sửa đúng chỗ</td>
+<td>Refactor vừa đủ</td>
+<td>Để codebase tốt hơn nhưng không scope creep</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior code không phải lúc nào cũng "cao siêu"; thường nó <strong>đơn giản hơn, rõ hơn, có lý do hơn</strong>.</div>
+<h3>4.4 System design và kiến trúc</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bắt đầu thiết kế</td>
+<td>Tìm giải pháp</td>
+<td>Chọn solution quen thuộc</td>
+<td>Làm rõ requirement, constraint, non-functional</td>
+</tr>
+<tr>
+<td>Số phương án</td>
+<td>Thường 1</td>
+<td>1-2</td>
+<td>2-3 phương án có trade-off</td>
+</tr>
+<tr>
+<td>Trade-off</td>
+<td>Ít gọi tên</td>
+<td>Gọi tên khi được hỏi</td>
+<td>Chủ động nói rõ được/mất</td>
+</tr>
+<tr>
+<td>Quyết định</td>
+<td>Theo pattern có sẵn</td>
+<td>Theo kinh nghiệm</td>
+<td>Theo context, reversibility, cost of ownership</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>Ít tài liệu</td>
+<td>Design note đơn giản</td>
+<td>Design doc, ADR, rollout plan</td>
+</tr>
+<tr>
+<td>Tiêu chí dừng design</td>
+<td>Khi có solution</td>
+<td>Khi đủ tự tin build</td>
+<td>Khi estimate đủ tin cậy và prototype rẻ hơn tranh luận tiếp</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior không chỉ trả lời "dùng gì"; Senior trả lời <strong>vì sao dùng, vì sao không dùng cái khác, nếu sai thì rollback thế nào</strong>.</div>
+<h3>4.5 Code review</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vai trò</td>
+<td>Người nhận review</td>
+<td>Review correctness/style</td>
+<td>Review hướng đi, design, risk, test, khả năng maintain</td>
+</tr>
+<tr>
+<td>Câu hỏi đầu tiên</td>
+<td>"Code có lỗi không?"</td>
+<td>"Implementation ổn không?"</td>
+<td>"Đây có phải thay đổi đúng không?"</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Học từ comment</td>
+<td>Comment cụ thể</td>
+<td>Comment có tính dạy, giải thích nguyên nhân</td>
+</tr>
+<tr>
+<td>Tốc độ review</td>
+<td>Phụ thuộc</td>
+<td>Review khi rảnh</td>
+<td>Có kỷ luật batch review, không làm team bị block</td>
+</tr>
+<tr>
+<td>Tiêu chuẩn PR</td>
+<td>Nhỏ, rõ</td>
+<td>Có mô tả</td>
+<td>Single concern, bối cảnh rõ, trade-off và phần deferred rõ</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Code review của Senior không phải policing. Nó là <strong>cơ chế nâng chuẩn đội ngũ</strong>.</div>
+<h3>4.6 Project execution</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scoping</td>
+<td>Nhận scope</td>
+<td>Làm rõ scope</td>
+<td>Tự scope từ yêu cầu mơ hồ</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>Nhìn thấy khi xảy ra</td>
+<td>Dự đoán một số rủi ro</td>
+<td>Lập risk register, mitigation, owner</td>
+</tr>
+<tr>
+<td>Dependency</td>
+<td>Báo khi bị chặn</td>
+<td>Theo dõi dependency</td>
+<td>Chủ động stub, fallback, escalate đúng lúc</td>
+</tr>
+<tr>
+<td>Definition of Done</td>
+<td>Code merged</td>
+<td>Test pass, ticket closed</td>
+<td>Deploy, monitor, doc, dashboard, stakeholder update, follow-up</td>
+</tr>
+<tr>
+<td>Giao hàng</td>
+<td>Theo sprint</td>
+<td>Theo feature</td>
+<td>Theo outcome và độ tin cậy</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior giỏi không phải người không bao giờ trễ. Senior giỏi là người <strong>không để việc trễ trở thành bất ngờ</strong>.</div>
+<h3>4.7 Ownership production và incident</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quan hệ với prod</td>
+<td>Cẩn trọng, cần hỗ trợ</td>
+<td>Debug được phần quen</td>
+<td>Sở hữu health hệ thống</td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td>Xem khi được yêu cầu</td>
+<td>Biết dashboard chính</td>
+<td>Nắm SLO, error rate, p99, alert gần đây</td>
+</tr>
+<tr>
+<td>On-call</td>
+<td>Tham gia</td>
+<td>Xử lý incident trong phạm vi</td>
+<td>Điều phối, phân vai, cập nhật, postmortem</td>
+</tr>
+<tr>
+<td>Postmortem</td>
+<td>Đọc/học</td>
+<td>Góp thông tin</td>
+<td>Biến sự cố thành cải tiến hệ thống</td>
+</tr>
+<tr>
+<td>Runbook</td>
+<td>Dùng</td>
+<td>Cập nhật khi cần</td>
+<td>Chủ động viết để giảm bus factor</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior xem incident là tín hiệu học tập của hệ thống, không chỉ là gián đoạn công việc.</div>
+<h3>4.8 Technical debt và system health</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhìn debt</td>
+<td>"Code này xấu"</td>
+<td>"Nên refactor"</td>
+<td>"Debt này tốn X giờ/tháng, rủi ro Y, ROI sửa là Z"</td>
+</tr>
+<tr>
+<td>Ưu tiên</td>
+<td>Theo cảm giác</td>
+<td>Theo độ đau khi code</td>
+<td>Theo impact, risk, cost of delay</td>
+</tr>
+<tr>
+<td>Cách sửa</td>
+<td>Sửa trong task</td>
+<td>Refactor khu vực đang chạm</td>
+<td>Migration từng phần, strangler pattern, không freeze lâu</td>
+</tr>
+<tr>
+<td>Trao đổi với PM</td>
+<td>Ít tham gia</td>
+<td>Xin thời gian refactor</td>
+<td>Chuyển debt thành business consequence</td>
+</tr>
+<tr>
+<td>Theo dõi</td>
+<td>Không có</td>
+<td>Ticket rời rạc</td>
+<td>Debt register sống, owner, thời điểm xử lý</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior không thắng tranh luận nợ kỹ thuật bằng thẩm mỹ code. Senior thắng bằng <strong>chi phí, rủi ro và tác động kinh doanh</strong>.</div>
+<h3>4.9 Mentorship và nhân rộng tri thức</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Học hỏi</td>
+<td>Nhận hướng dẫn</td>
+<td>Tự học, hỏi tốt</td>
+<td>Thiết kế môi trường để người khác học nhanh</td>
+</tr>
+<tr>
+<td>Mentor</td>
+<td>Chưa kỳ vọng</td>
+<td>Giúp theo tình huống</td>
+<td>Có chủ đích phát triển junior/mid</td>
+</tr>
+<tr>
+<td>Knowledge sharing</td>
+<td>Ghi chú cá nhân</td>
+<td>Chia sẻ khi được hỏi</td>
+<td>Viết docs, runbook, tech talk, design shadowing</td>
+</tr>
+<tr>
+<td>Bus factor</td>
+<td>Có thể là người mới</td>
+<td>Có thể sở hữu một phần</td>
+<td>Có trách nhiệm không trở thành single point of failure</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Nhận feedback</td>
+<td>Góp ý kỹ thuật</td>
+<td>Feedback cụ thể, kịp thời, hành vi, gắn với mục tiêu phát triển</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior không làm thay người khác để nhanh hơn. Senior giúp người khác <strong>lần sau tự làm được</strong>.</div>
+<h3>4.10 Stakeholder, product và business</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Với PM</td>
+<td>Nhận ticket</td>
+<td>Làm rõ acceptance criteria</td>
+<td>Cùng PM định hình scope, trade-off, sequencing</td>
+</tr>
+<tr>
+<td>Với Design</td>
+<td>Implement UI</td>
+<td>Hỏi edge case</td>
+<td>Phát hiện constraint kỹ thuật sớm</td>
+</tr>
+<tr>
+<td>Với EM</td>
+<td>Báo tiến độ</td>
+<td>Báo blocker</td>
+<td>Cho EM dữ liệu để giảm rủi ro org</td>
+</tr>
+<tr>
+<td>Với lãnh đạo</td>
+<td>Ít tiếp xúc</td>
+<td>Demo kết quả</td>
+<td>Dịch kỹ thuật thành business consequence</td>
+</tr>
+<tr>
+<td>Cách nói "không"</td>
+<td>Ngại</td>
+<td>Nói không theo cảm giác</td>
+<td>Nói không bằng option: nhỏ hơn/đủ an toàn/lâu hơn</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior không "làm product thay PM", nhưng có trách nhiệm đưa sự thật kỹ thuật vào quyết định sản phẩm.</div>
+<h3>4.11 Writing và tài liệu</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tài liệu</td>
+<td>Đọc là chính</td>
+<td>Cập nhật khi đổi code</td>
+<td>Tạo artifact giúp team vận hành lâu dài</td>
+</tr>
+<tr>
+<td>Loại tài liệu</td>
+<td>Note, README nhỏ</td>
+<td>PR description, setup guide</td>
+<td>Design doc, ADR, runbook, postmortem, technical brief</td>
+</tr>
+<tr>
+<td>Mục tiêu</td>
+<td>Ghi lại cách làm</td>
+<td>Giúp người khác dùng</td>
+<td>Lưu lại lý do, trade-off, quyết định</td>
+</tr>
+<tr>
+<td>Chất lượng</td>
+<td>Đủ hiểu</td>
+<td>Có cấu trúc</td>
+<td>Ngắn, rõ, có recommendation, có owner</td>
+</tr>
+<tr>
+<td>Tác động</td>
+<td>Cục bộ</td>
+<td>Team nhỏ</td>
+<td>Compounding theo thời gian</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Ở senior level, viết không phải việc phụ. Viết là <strong>đòn bẩy kỹ thuật</strong>.</div>
+<h3>4.12 AI và công cụ</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cách dùng AI</td>
+<td>Autocomplete, syntax</td>
+<td>Scaffold test, refactor, boilerplate</td>
+<td>Khám phá kiến trúc, rủi ro, edge case, tài liệu</td>
+</tr>
+<tr>
+<td>Rủi ro</td>
+<td>Tin output</td>
+<td>Cần review kỹ</td>
+<td>Luôn xác minh, dùng AI như junior pair</td>
+</tr>
+<tr>
+<td>Giá trị</td>
+<td>Tăng tốc thao tác</td>
+<td>Tăng tốc implementation</td>
+<td>Tăng tốc suy nghĩ, so sánh phương án, chuẩn bị artifact</td>
+</tr>
+<tr>
+<td>Trách nhiệm</td>
+<td>Học từ gợi ý</td>
+<td>Kiểm tra code sinh ra</td>
+<td>Chịu trách nhiệm cuối cùng về judgment</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior dùng AI để giảm tải cơ học, nhưng không outsource phán đoán kỹ thuật.</div>
+<h3>4.13 Focus và operating cadence</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quản lý thời gian</td>
+<td>Theo task được giao</td>
+<td>Theo sprint</td>
+<td>Theo outcome, deep work, review, collaboration, async</td>
+</tr>
+<tr>
+<td>Context switching</td>
+<td>Dễ bị cuốn</td>
+<td>Tự bảo vệ phần nào</td>
+<td>Chủ động batch mode làm việc</td>
+</tr>
+<tr>
+<td>Deep work</td>
+<td>Cần môi trường hỗ trợ</td>
+<td>Có block tập trung</td>
+<td>Bảo vệ block 3-4 giờ cho design/debug khó</td>
+</tr>
+<tr>
+<td>Review/async</td>
+<td>Khi có thời gian</td>
+<td>Khi rảnh</td>
+<td>Có SLA và lịch review để team không bị block</td>
+</tr>
+<tr>
+<td>Weekly rhythm</td>
+<td>Ít có</td>
+<td>Theo sprint ceremony</td>
+<td>Có update, health check, debt check, close-loop</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior quản lý attention như một tài nguyên sản xuất.</div>
+<h3>4.14 Career và growth</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Growth mặc định</td>
+<td>Học kỹ năng nền</td>
+<td>Tăng độc lập</td>
+<td>Không tự động; phải chủ động tạo scope, visibility, signal</td>
+</tr>
+<tr>
+<td>Bằng chứng impact</td>
+<td>Task/feature</td>
+<td>Feature/project</td>
+<td>Artifact, metric, team leverage, cross-team influence</td>
+</tr>
+<tr>
+<td>Nguy cơ kẹt level</td>
+<td>Thiếu kỹ năng</td>
+<td>Thiếu ownership</td>
+<td>Impact vô hình, scope hẹp, chờ được giao việc lớn</td>
+</tr>
+<tr>
+<td>Promotion</td>
+<td>Dựa nhiều vào tiến bộ</td>
+<td>Dựa vào delivery</td>
+<td>Dựa vào tác động có thể chứng minh</td>
+</tr>
+<tr>
+<td>Next step</td>
+<td>Mid-level</td>
+<td>Senior</td>
+<td>Staff/Lead/EM/Specialist</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior là một nền tảng, không phải điểm nghỉ. Nếu không mở rộng scope và visibility, rất dễ thành "senior lâu năm nhưng impact không tăng".</div>
+<h3>4.15 Hiring và đánh giá người khác</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Mặt</th>
+<th>Junior</th>
+<th>Mid-level</th>
+<th>Senior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vai trò hiring</td>
+<td>Ít tham gia</td>
+<td>Có thể phỏng vấn kỹ thuật</td>
+<td>Là người giữ bar chất lượng team</td>
+</tr>
+<tr>
+<td>Tín hiệu cần đánh giá</td>
+<td>Kỹ năng code cơ bản</td>
+<td>Feature delivery</td>
+<td>Judgment, trade-off, communication, ambiguity</td>
+</tr>
+<tr>
+<td>Debrief</td>
+<td>Nhận xét đơn giản</td>
+<td>Feedback kỹ thuật</td>
+<td>Feedback có cấu trúc, bằng chứng, decision rationale</td>
+</tr>
+<tr>
+<td>Mục tiêu</td>
+<td>Tuyển người làm được việc</td>
+<td>Tuyển người hợp team</td>
+<td>Tuyển người nâng chất lượng team dài hạn</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior không chỉ tuyển người "smart". Senior đánh giá liệu người đó có làm team mạnh hơn trong thực tế hay không.</div>
+</section>
+<section id="5-ranh-gii-senior-vi-staffprincipal">
+<h2>5. Ranh giới Senior với Staff/Principal</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Chiều</th>
+<th>Senior</th>
+<th>Staff</th>
+<th>Principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>Một team, service/system quan trọng</td>
+<td>Nhiều team, platform/product area</td>
+<td>Org/company strategy</td>
+</tr>
+<tr>
+<td>Influence</td>
+<td>Team và một số stakeholder</td>
+<td>Cross-team thường xuyên</td>
+<td>Toàn org hoặc nhiều org</td>
+</tr>
+<tr>
+<td>Ambiguity</td>
+<td>Biến vấn đề mơ hồ thành plan</td>
+<td>Tự định nghĩa vấn đề từ mục tiêu business</td>
+<td>Định hướng kỹ thuật dài hạn</td>
+</tr>
+<tr>
+<td>Leverage</td>
+<td>Self + team gần</td>
+<td>Team of teams</td>
+<td>Org-wide</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>Design doc, ADR, runbook, project plan</td>
+<td>Technical strategy, multi-team roadmap</td>
+<td>Architecture principles, platform direction</td>
+</tr>
+<tr>
+<td>Mentorship</td>
+<td>Grow junior/mid</td>
+<td>Grow seniors</td>
+<td>Grow leads/staff</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-line">Senior chưa phải Staff. Senior giỏi nhất là người <strong>làm team mình đáng tin hơn</strong>; Staff giỏi là người <strong>làm nhiều team cùng tốt hơn</strong>.</div>
+</section>
+<section id="6-du-hiu-mt-ngi-ang-tht-s-operate-senior-level">
+<h2>6. Dấu hiệu một người đang thật sự operate ở Senior level</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Dấu hiệu</th>
+<th>Biểu hiện cụ thể</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ownership thật</td>
+<td>Nếu không ai hỏi 3 tháng, hệ thống vẫn tốt lên</td>
+</tr>
+<tr>
+<td>Không tạo bất ngờ</td>
+<td>Rủi ro, delay, blocker được báo sớm kèm phương án</td>
+</tr>
+<tr>
+<td>Scope vượt ticket</td>
+<td>Nhìn thấy vấn đề liên quan, dependency, impact dài hạn</td>
+</tr>
+<tr>
+<td>Trade-off rõ</td>
+<td>Không bán "best practice" chung chung; quyết định theo context</td>
+</tr>
+<tr>
+<td>Code làm team học được</td>
+<td>PR rõ, test tốt, comment ít nhưng đúng chỗ, doc đủ</td>
+</tr>
+<tr>
+<td>Review có tính dạy</td>
+<td>Người nhận hiểu vì sao, không chỉ biết sửa gì</td>
+</tr>
+<tr>
+<td>Production mature</td>
+<td>Biết health, alert, SLO, rollback, runbook, postmortem</td>
+</tr>
+<tr>
+<td>Tăng bus factor</td>
+<td>Không giữ tri thức trong đầu; có người khác vận hành được</td>
+</tr>
+<tr>
+<td>Biết nói với business</td>
+<td>Dịch kỹ thuật thành chi phí, rủi ro, timeline, option</td>
+</tr>
+<tr>
+<td>Tạo artifact bền</td>
+<td>ADR, runbook, design doc, onboarding guide còn giá trị sau khi task xong</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="7-anti-pattern-ca-senior-gi-hoc-senior-kt-level">
+<h2>7. Anti-pattern của Senior giả hoặc Senior kẹt level</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Anti-pattern</th>
+<th>Trông như</th>
+<th>Vấn đề thật</th>
+<th>Cách sửa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brilliant Jerk</td>
+<td>Rất giỏi nhưng khinh người</td>
+<td>Team sợ review, junior rời đi, throughput giảm</td>
+<td>Review như dạy học, tôn trọng người viết code</td>
+</tr>
+<tr>
+<td>Absent Expert</td>
+<td>Biết nhiều nhất nhưng ít chia sẻ</td>
+<td>Bus factor = 1, team phụ thuộc</td>
+<td>Viết runbook, pair, tech talk, phân quyền tri thức</td>
+</tr>
+<tr>
+<td>Eternal Perfectionist</td>
+<td>Chất lượng cao nhưng ship chậm</td>
+<td>Tối đa hóa chất lượng thay vì tối ưu trade-off</td>
+<td>Định nghĩa done, ship 80% đúng lúc, ghi rõ deferred</td>
+</tr>
+<tr>
+<td>Lone Wolf</td>
+<td>Im lặng làm một mình</td>
+<td>Sai thiết kế bị phát hiện quá muộn</td>
+<td>Draft PR sớm, design doc cho việc > 3 ngày, check-in định kỳ</td>
+</tr>
+<tr>
+<td>Ticket Monkey</td>
+<td>Làm ticket rất chuẩn</td>
+<td>Xây sai thứ rất hiệu quả</td>
+<td>Hỏi "đây có đúng vấn đề không?" trước khi làm</td>
+</tr>
+<tr>
+<td>Architecture Astronaut</td>
+<td>Dùng kiến trúc phức tạp</td>
+<td>Complexity không có ROI</td>
+<td>Mọi quyết định kiến trúc phải có lý do business/context</td>
+</tr>
+<tr>
+<td>Yes Machine</td>
+<td>Luôn đồng ý deadline/scope</td>
+<td>Mất trust vì hứa quá mức</td>
+<td>Ước lượng theo assumption, range, và nói chưa đủ dữ liệu khi đúng</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="8-checklist-t-nh-gi">
+<h2>8. Checklist tự đánh giá</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Nếu câu trả lời là "không" thì thiếu gì?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="checkbox-icon">☐</span> Tôi có thể nêu 3 impact đo được trong quý này không?</td>
+<td>Visibility hoặc metric</td>
+</tr>
+<tr>
+<td><span class="checkbox-icon">☐</span> Có ai khác vận hành được hệ thống tôi sở hữu khi tôi nghỉ 2 tuần không?</td>
+<td>Bus factor, docs, mentorship</td>
+</tr>
+<tr>
+<td><span class="checkbox-icon">☐</span> Tôi có chủ động báo health/risk của hệ thống hằng tuần không?</td>
+<td>Ownership communication</td>
+</tr>
+<tr>
+<td><span class="checkbox-icon">☐</span> PR/design review của tôi có giúp người khác hiểu hơn không?</td>
+<td>Multiplier mindset</td>
+</tr>
+<tr>
+<td><span class="checkbox-icon">☐</span> Tôi có design doc/ADR/runbook nào còn giá trị sau khi project kết thúc không?</td>
+<td>Artifact bền</td>
+</tr>
+<tr>
+<td><span class="checkbox-icon">☐</span> Tôi có đang ảnh hưởng ngoài ticket hiện tại không?</td>
+<td>Scope</td>
+</tr>
+<tr>
+<td><span class="checkbox-icon">☐</span> Tôi có biết technical debt quan trọng nhất trong hệ thống và chi phí của nó không?</td>
+<td>System health ownership</td>
+</tr>
+<tr>
+<td><span class="checkbox-icon">☐</span> Tôi có đưa được technical risk thành business consequence cho PM/EM không?</td>
+<td>Stakeholder communication</td>
+</tr>
+<tr>
+<td><span class="checkbox-icon">☐</span> Tôi có bảo vệ deep work và review cadence không?</td>
+<td>Operating system cá nhân</td>
+</tr>
+<tr>
+<td><span class="checkbox-icon">☐</span> Tôi có đang dùng AI để suy nghĩ chiến lược, không chỉ autocomplete không?</td>
+<td>Tool leverage</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="9-cng-thc-chuyn-t-mid-level-ln-senior">
+<h2>9. Công thức chuyển từ Mid-level lên Senior</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Chuyển dịch</th>
+<th>Hành vi cần tập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Từ task sang problem</td>
+<td>Trước mỗi ticket, hỏi mục tiêu, người dùng, rủi ro, success metric</td>
+</tr>
+<tr>
+<td>Từ code sang system</td>
+<td>Nghĩ về data flow, failure mode, rollout, monitoring, rollback</td>
+</tr>
+<tr>
+<td>Từ cá nhân sang team</td>
+<td>Review có tính dạy, viết docs, tăng bus factor</td>
+</tr>
+<tr>
+<td>Từ phản ứng sang chủ động</td>
+<td>Báo risk/blocker sớm, đề xuất option</td>
+</tr>
+<tr>
+<td>Từ ý kiến sang dữ liệu</td>
+<td>Benchmark, metric, incident count, debugging hours, cost</td>
+</tr>
+<tr>
+<td>Từ im lặng sang legible impact</td>
+<td>Weekly update, design doc, ADR, postmortem, demo</td>
+</tr>
+<tr>
+<td>Từ "đẹp kỹ thuật" sang "đúng ngữ cảnh"</td>
+<td>Luôn nói trade-off, cost of ownership, reversibility</td>
+</tr>
+<tr>
+<td>Từ ship code sang ship outcome</td>
+<td>Done = deploy, monitor, doc, notify, follow-up</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="10-mt-cu-cht">
+<h2>10. Một câu chốt</h2>
+<div class="callout">
+    <p>Senior Software Engineer là người mà team có thể giao một vấn đề quan trọng, chưa rõ ràng, có rủi ro kỹ thuật và nhiều bên liên quan; người đó sẽ biến nó thành kế hoạch rõ, thực thi đáng tin, giao tiếp không gây bất ngờ, để lại hệ thống tốt hơn và khiến những người xung quanh làm việc hiệu quả hơn.</p>
+</div>
+</section>
+
+        </main>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTopBtn" title="Cuộn lên đầu trang">↑</button>
+
+    <footer>
+        <p>© 2026 Senior SWE Playbook. Biên soạn theo phong cách editorial tối giản, rõ ràng và có chủ đích.</p>
+        <p>System font • Responsive layout • Nội dung tập trung vào judgment, ownership và impact</p>
+    </footer>
+
+    <script>
+        // Scroll To Top Button logic
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTopBtn.classList.add("visible");
+            } else {
+                scrollTopBtn.classList.remove("visible");
+            }
+        };
+
+        scrollTopBtn.onclick = function() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        };
+
+        // Active State of sidebar TOC during scroll
+        const sections = document.querySelectorAll("section");
+        const navLi = document.querySelectorAll("aside ul li");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                // Offset calculation (using 120px from top)
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLi.forEach((li) => {
+                li.classList.remove("active");
+                if (li.id === `toc-${current}`) {
+                    li.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
